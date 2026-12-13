@@ -7,7 +7,7 @@ Le robot doit saisir des palets et les déposer dans l’en-but adverse pendant 
 1. Dans Eclipse, configurez le projet Java avec [leJOS EV3](https://sourceforge.net/p/lejos/wiki/Developing%20with%20leJOS/). Importez les quatre fichiers de [src/fina/](src/fina/) en gardant le package fina.
 2. Branchez la roue gauche sur **B**, la roue droite sur **C**, la pince sur **D**, le capteur tactile sur **S2** et le capteur à ultrasons sur **S4**.
 3. Transférez le programme sur la brique EV3 et lancez **fina.CouleurOptiV25**.
-4. En essai, placez le robot sur le repère **R** de la ligne de droite, face à l’en-but adverse, pince fermée. Appuyez sur **Entrée** pour démarrer. Maintenez **Échap** pour demander l’arrêt.
+4. En essai, placez le robot sur la ligne de droite, face à l’en-but adverse, pince fermée. Appuyez sur **Entrée** pour démarrer. Maintenez **Échap** pour demander l’arrêt.
 
 ## Structure du programme
 
