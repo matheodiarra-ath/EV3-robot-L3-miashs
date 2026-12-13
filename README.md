@@ -17,7 +17,7 @@ Attention,  les classes:
 - Commandes de démarrage et d’arrêt :
 
 ## 3. Structure du programme
-## Structure du programme CouleurOpti V2.2
+### Structure du programme CouleurOpti V2.2
 
 - `CouleurOptiV2_2` : point d’entrée (`main`). Initialise les moteurs et les capteurs, instancie les autres classes et lance le programme.
   
