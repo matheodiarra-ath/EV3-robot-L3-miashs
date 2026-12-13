@@ -1,10 +1,5 @@
-# EV3-robot-L3-miashs
-Creaction d un robot ramasseur de palais 
 
-
-nous avons plusieurs classes dans notre programme 
-
-# Projet EV3 : robot ramasseur de palets
+# Projet EV3 : robot ramasseur de palets (projet CR7)
 
 ## 1. Objectif du projet
 - Objectif : l'objectif du projet mettre le plus de palais possible dans le but adverse dans le temps imparti.
@@ -35,7 +30,12 @@ Attention,  les classes:
 ## 4. Fonctionnement du robot
 - Premier palet : …
 - Recherche, prise et dépôt des palets suivants : …
-- Limites observées en essai : …
+- Limites observées en essai :
+Limite technique: le robot est fragile, l'essieu des roues et instable et supporte mal le poid du robot créant des deviations importantes dans le pilotage ainsio que de le calibrage.
+En conséquences:
+- le robot doit evoluer sur le terrain à une vitesse limité en comaraison avec la concurrence.
+- Il ne supporte aucune collision que ce soit avec un adversaire ou un mur.
+
 
 ## 5. Livrables
 - Cahier des charges : …
