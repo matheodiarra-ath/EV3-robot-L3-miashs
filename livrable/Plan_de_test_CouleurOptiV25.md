@@ -165,14 +165,19 @@ Avec un palet seul à 50 cm, on lance des scans à 80 °/s en changeant la corre
 
 ## 7. Vérification de la documentation
 
-Nous avons comparé les commentaires des quatre classes avec le code :
+Nous avons comparé les procédures décrites dans les commentaires avec leur implémentation dans la V25.
 
-- `CouleurOptiV25` : le commentaire explique le placement au départ, la prise du premier palet et la boucle de recherche jusqu’à l’arrêt ;
-- `AgentCouleurOptiV25` : les commentaires détaillent la recherche, l’approche, la prise et le dépôt des palets, ainsi que le recalage sur les murs ;
-- `PerceptionCouleurOptiV25` : les commentaires expliquent le filtrage des mesures ultrasonores, la correction du retard du capteur et les critères de détection d’un palet ;
-- `ActionneurCouleurOptiV25` : le commentaire indique que la classe commande les roues et la pince, et met à jour la position du robot à partir des rotations des roues ;
+- `CouleurOptiV25` : comme indiqué dans le commentaire de lancement, `main()` attend un appui sur Entrée avant d’appeler `agent.jouer()`.
+- `AgentCouleurOptiV25` : `premierPalet()` exécute la diagonale annoncée : le robot tourne de 30°, avance de 50 cm, puis revient au cap 0. Le sens du virage dépend de la ligne de départ.
+- `PerceptionCouleurOptiV25` : `lisser()` applique une médiane sur sept mesures au maximum, avec une fenêtre plus courte aux extrémités du scan, comme indiqué dans le commentaire.
+- `ActionneurCouleurOptiV25` : `avancer()` utilise les rotations relevées sur les deux roues pour estimer la distance parcourue, puis `bouger()` met à jour la position du robot.
+
+Nous avons également contrôlé les constantes et les unités :
+
 - les valeurs mesurées sont bien celles du code : `DIAM` = 5,49, `ECART` = 12,17, `PINCE` = 900, `RETARD_ULTRASON_MS` = 355, `OFFSET_US` = 8, `VITESSE_SCAN` = 80 ;
 - les unités sont indiquées en commentaire. Attention : l'ultrason travaille en mètres (seuils de 0,20 et 0,30) et les déplacements en centimètres.
+
+**Écart relevé.** Le commentaire de lancement indique que la pince se ferme seulement après la vérification à l’ultrason et le contact. Dans le code, la pince peut aussi se fermer après une approche ratée. C’est la validation de la prise, et non la fermeture de la pince, qui dépend de ces deux conditions. Le commentaire reste à corriger.
 
 ## 8. Annexes
 
