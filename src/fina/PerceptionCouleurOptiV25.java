@@ -8,7 +8,7 @@ public final class PerceptionCouleurOptiV25 {
 	
     static final int VITESSE_SCAN = 80;      // degres de roue/s pendant les scans
     // Retard de l'ultrason : vient du capteur, pas des roues -> on le fige (355 ms,
-    // tire du -13 deg mesure le 30/11 a la vitesse 80 avec ECART = 12.0).
+    // tire du -13 deg mesure le 30 novembre 2026 a la vitesse 80 avec ECART = 12.0).
     static final long RETARD_ULTRASON_MS = 355;
     // Pendant ce retard le robot tourne de VITESSE_SCAN * DIAM / ECART deg/s -> -12.8 deg
     static final double CORRECTION = -RETARD_ULTRASON_MS / 1000.0 * VITESSE_SCAN * ActionneurCouleurOptiV25.DIAM / ActionneurCouleurOptiV25.ECART;
