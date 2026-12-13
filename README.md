@@ -1,47 +1,27 @@
-
 # Projet EV3 : robot ramasseur de palets (projet CR7)
 
-## 1. Objectif du projet
-- Objectif : l'objectif du projet mettre le plus de palais possible dans le but adverse dans le temps imparti.
-- Version de référence : 
+Le robot doit saisir des palets et les déposer dans l’en-but adverse pendant le temps imparti. La version utilisée en compétition est **CouleurOpti V25**.
 
-## 2. Lancer le robot
-- Outils nécessaires : …
-- Branchement des moteurs et des capteurs : notre programme est calibré tel que: 
-- Classe à lancer et transfert sur l’EV3 : classe à lancer: CouleurOptiV2_2
-Attention,  les classes:
-- AgentCouleurOptiV2_2,
-- PerceptionCouleurOptiV2_2,
-- ActionneurCouleurOptiV2_2 doivent également être importées !
-- Position de départ : Ligne de droite
-- Commandes de démarrage et d’arrêt :
+## Lancer le robot
 
-## 3. Structure du programme
-### Structure du programme CouleurOpti V2.2
+1. Dans Eclipse, configurez le projet Java avec [leJOS EV3](https://sourceforge.net/p/lejos/wiki/Developing%20with%20leJOS/). Importez les quatre fichiers de [src/fina/](src/fina/) en gardant le package fina.
+2. Branchez la roue gauche sur **B**, la roue droite sur **C**, la pince sur **D**, le capteur tactile sur **S2** et le capteur à ultrasons sur **S4**.
+3. Transférez le programme sur la brique EV3 et lancez **fina.CouleurOptiV25**.
+4. En essai, placez le robot sur le repère **R** de la ligne de droite, face à l’en-but adverse, pince fermée. Appuyez sur **Entrée** pour démarrer. Maintenez **Échap** pour demander l’arrêt.
 
-- `CouleurOptiV2_2` : point d’entrée (`main`). Initialise les moteurs et les capteurs, instancie les autres classes et lance le programme.
-  
-- `AgentCouleurOptiV2_2` : pilote la stratégie du robot. Enchaîne la recherche, l’approche et la saisie des palets, puis le dépôt dans l’en-but adverse et le recalage.
-  
-- `PerceptionCouleurOptiV2_2` : lit les capteurs ultrason et tactile. Filtre les échos pour repérer les palets et signale le contact lors de la saisie.
-  
-- `ActionneurCouleurOptiV2_2` : commande les roues et la pince. Met à jour la position et l’orientation du robot à partir de la rotation des roues.
+## Structure du programme
 
-## 4. Fonctionnement du robot
-- Premier palet : …
-- Recherche, prise et dépôt des palets suivants : …
-- Limites observées en essai :
-  
-Limite technique: 
-- le robot est fragile, l'essieu des roues et instable et supporte mal le poid du robot créant des deviations importantes dans le pilotage ainsio que de le calibrage.
+- [CouleurOptiV25](src/fina/CouleurOptiV25.java) : point d’entrée. Initialise les moteurs et les capteurs, puis lance l’agent.
+- [AgentCouleurOptiV25](src/fina/AgentCouleurOptiV25.java) : enchaîne la recherche, l’approche, la saisie et le dépôt des palets.
+- [PerceptionCouleurOptiV25](src/fina/PerceptionCouleurOptiV25.java) : lit les capteurs, filtre les mesures ultrasonores et détecte le contact.
+- [ActionneurCouleurOptiV25](src/fina/ActionneurCouleurOptiV25.java) : commande les roues et la pince, et estime la position et l’orientation du robot à partir de la rotation des roues.
 
-En conséquences:
-- le robot doit evoluer sur le terrain à une vitesse limité en comaraison avec la concurrence.
-- Il ne supporte aucune collision que ce soit avec un adversaire ou un mur.
+## Limites observées en essai
 
+L’essieu des roues est instable et peut faire dévier le robot. L’équipe a limité la vitesse pour réduire ces écarts. Les collisions avec les murs ou le robot adverse sont à éviter.
 
-## 5. Livrables
-- Cahier des charges : …
-- Plan de développement : …
-- Plan de tests : …
-- Rapport final : …
+## Livrables
+
+- [Cahier des charges](livrable/Cahier%20des%20charges%20Nathan%20JR%20-%20revise.odt)
+- [Plan de développement](livrable/Plan_de_developpement_Robot_EV3.pdf)
+- [Plan de tests](livrable/Plan_de_tests_Robot_EV3.pdf)
