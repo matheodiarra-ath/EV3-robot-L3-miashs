@@ -13,7 +13,11 @@ nous avons plusieurs classes dans notre programme
 ## 2. Lancer le robot
 - Outils nécessaires : …
 - Branchement des moteurs et des capteurs : notre programme est calibré tel que: 
-- Classe à lancer et transfert sur l’EV3 : CouleurOptiV2_2 , les classes AgentCouleurOptiV2_2, PerceptionCouleurOptiV2_2, ActionneurCouleurOptiV2_2 doivent egalement etre importé!
+- Classe à lancer et transfert sur l’EV3 : classe à lancer: CouleurOptiV2_2
+Attention,  les classes:
+- AgentCouleurOptiV2_2,
+- PerceptionCouleurOptiV2_2,
+- ActionneurCouleurOptiV2_2 doivent également être importées !
 - Position de départ : Ligne de droite
 - Commandes de démarrage et d’arrêt :
 
