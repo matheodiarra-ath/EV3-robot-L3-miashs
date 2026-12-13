@@ -26,7 +26,7 @@ L’essieu des roues est instable et peut faire dévier le robot. L’équipe a 
 
 - **Semaine 3** : [Cahier des charges](livrable/Cahier%20des%20charges%20Nathan%20JR%20-%20revise.odt)
 - **Semaine 5** : [Plan de développement initial](livrable/Plan_de_developpement_Robot_EV3.pdf)
-- **Semaine 11** : [Plan de tests de la V25](Plan%20de%20test) ([plan initial](livrable/Plan_de_tests_Robot_EV3.pdf))
+- **Semaine 11** : [Plan de tests de la V25](livrable/Plan_de_test_CouleurOptiV25.md) ([plan initial](livrable/Plan_de_tests_Robot_EV3.pdf))
 - **Semaine 12** : [Code source de la V25](src/fina/) et [documentation interne (section 4 du rapport)](livrable/Rapport-court-EV3.pdf#page=2)
 - **Semaine 12** : [Rapport final](livrable/Rapport-court-EV3.pdf)
 
