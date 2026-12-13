@@ -1,30 +1,25 @@
+# Robot ramasseur de palets – CouleurOptiV25 (LEGO EV3, leJOS)
 
-**Robot ramasseur de palets – CouleurOptiV25 (LEGO EV3, leJOS)**
-
-L3 MIASHS, Université Grenoble Alpes – projet de robotique encadré par M. Damien Pellier
-Équipe : Nathan OUBLIÉ, Mathéo DIARRA, Ethan BERCIER (et Killian NAVARRO TOUCHANE, qui a quitté le projet en cours de route)
+L3 MIASHS, Université Grenoble Alpes – projet de robotique encadré par M. Damien Pellier  
+Équipe : Nathan OUBLIÉ, Mathéo DIARRA, Ethan BERCIER (et Killian NAVARRO TOUCHANE, qui a quitté le projet en cours de route)  
 Décembre 2026
-
----
 
 ## Sommaire
 
-1. Introduction
-   1.1 Objectifs et méthodes
-   1.2 Documents de référence
-   1.3 Liste des tests
-2. Guide de lecture
-3. Concepts de base
-4. Tests fonctionnels
-5. Tests d'intégration
-6. Tests unitaires
-7. Vérification de la documentation
-8. Annexes
-9. Glossaire
-10. Références
-11. Index
-
----
+1. [Introduction](#1-introduction)
+   - [1.1 Objectifs et méthodes](#11-objectifs-et-méthodes)
+   - [1.2 Documents de référence](#12-documents-de-référence)
+   - [1.3 Liste des tests](#13-liste-des-tests)
+2. [Guide de lecture](#2-guide-de-lecture)
+3. [Concepts de base](#3-concepts-de-base)
+4. [Tests fonctionnels](#4-tests-fonctionnels)
+5. [Tests d'intégration](#5-tests-dintégration)
+6. [Tests unitaires](#6-tests-unitaires)
+7. [Vérification de la documentation](#7-vérification-de-la-documentation)
+8. [Annexes](#8-annexes)
+9. [Glossaire](#9-glossaire)
+10. [Références](#10-références)
+11. [Index](#11-index)
 
 ## 1. Introduction
 
@@ -53,7 +48,7 @@ Tous les tests ont été faits avec une batterie bien chargée et sur le même t
 Tous nos tests, dans l'ordre où nous les avons passés. Le détail de chacun se trouve dans les parties 4 à 6.
 
 | Ordre | Test | Niveau | Ce qu'on vérifie | Résultat |
-| --- | --- | --- | --- | --- |
+| :---: | --- | --- | --- | --- |
 | 1 | TU-01 Branchements | unitaire | moteurs et capteurs sur les bons ports | conforme |
 | 2 | TU-02 Pince | unitaire | angle d'ouverture, palet bien tenu | 900° |
 | 3 | TU-03 Bouton de la pince | unitaire | le palet est détecté au fond de la pince | validé |
@@ -69,15 +64,11 @@ Tous nos tests, dans l'ordre où nous les avons passés. Le détail de chacun se
 | 13 | TF-02 Qualifications | fonctionnel | robot seul, un maximum de palets | 4 palets en moyenne |
 | 14 | TF-03 Compétition finale | fonctionnel | conditions réelles face aux autres robots | compétition gagnée |
 
----
-
 ## 2. Guide de lecture
 
 **Maîtrise d'œuvre.** Pour reprendre le robot, il faut passer les tests unitaires (partie 6) dans l'ordre, puis les parties 5 et 4. Chaque test indique la fonction concernée.
 
 **Maîtrise d'ouvrage.** La partie 4 relie le règlement à nos tests, et le tableau 1.3 donne le bilan.
-
----
 
 ## 3. Concepts de base
 
@@ -92,8 +83,6 @@ Tous nos tests, dans l'ordre où nous les avons passés. Le détail de chacun se
 **Retard de l'ultrason.** Le capteur donne sa mesure environ 355 ms trop tard, ce qui décale la direction du palet pendant un scan.
 
 **Couloir et recalage.** Pour déposer, le robot passe entre deux lignes de palets (y = 25 ou 75). Après chaque dépôt, il mesure sa distance aux murs pour corriger sa position.
-
----
 
 ## 4. Tests fonctionnels
 
@@ -119,8 +108,6 @@ Test en conditions réelles, face aux autres équipes, sans toucher au robot pen
 
 **Limites.** Avant la compétition, nous n'avons testé le robot adverse qu'avec des obstacles immobiles. Le code gère pourtant ce cas : demi-tour si l'obstacle est encore vu à 15 cm (TI-03), changement de couloir si le robot est bloqué avant le mur (3 essais).
 
----
-
 ## 5. Tests d'intégration
 
 | Ce qu'on vérifie | Classes concernées | Test |
@@ -129,7 +116,6 @@ Test en conditions réelles, face aux autres équipes, sans toucher au robot pen
 | Le scan trouve le bon palet | Perception et Actionneur | TI-02 |
 | Le robot attrape un palet et refuse un obstacle | Agent, Perception, Actionneur | TI-03 |
 | Le dépôt et les recalages se passent bien | Agent, Perception, Actionneur | TI-04 |
-
 
 ### TI-01 – Aller-retour
 
@@ -146,8 +132,6 @@ Le robot se place à 40 cm du palet, vise avec un petit balayage aller-retour, a
 ### TI-04 – Dépôt et recalages
 
 Avec un palet dans la pince et une position volontairement faussée, le robot rejoint un couloir, s'arrête à 20 cm du mur du fond, se recale dessus, lâche le palet dans l'en-but puis se recale sur le mur latéral (`deposer`, `lacherAuMur`, `recalerSurMur`, `recalerY`). Le palet est bien déposé et la position est corrigée à quelques centimètres près. Sans ces recalages, les petites erreurs de virage s'additionnaient et le robot visait à côté des palets au bout de deux minutes.
-
----
 
 ## 6. Tests unitaires
 
@@ -179,9 +163,6 @@ On compare la distance lue à la distance réelle pour un palet (10 à 70 cm), l
 
 Avec un palet seul à 50 cm, on lance des scans à 80 °/s en changeant la correction d'un degré à chaque fois. Sans correction, le robot visait 10 cm trop à droite ; la bonne valeur était **−13°**. Ce décalage vient du retard de l'ultrason (environ 355 ms, fixé dans `RETARD_ULTRASON_MS`), d'où la correction calculée de −12,8° dans le code. Pour qu'une valeur extrême ne fausse pas la direction, les mesures du scan sont lissées par une **médiane sur 7°** (`lisser`).
 
----
-
-
 ## 7. Vérification de la documentation
 
 Nous avons comparé les commentaires des quatre classes avec le code :
@@ -189,8 +170,6 @@ Nous avons comparé les commentaires des quatre classes avec le code :
 - le commentaire en tête de `CouleurOptiV25.java` décrit bien le déroulement codé dans `AgentCouleurOptiV25` ;
 - les valeurs mesurées sont bien celles du code : `DIAM` = 5,49, `ECART` = 12,17, `PINCE` = 900, `RETARD_ULTRASON_MS` = 355, `OFFSET_US` = 8, `VITESSE_SCAN` = 80 ;
 - les unités sont indiquées en commentaire. Attention : l'ultrason travaille en mètres (seuils de 0,20 et 0,30) et les déplacements en centimètres.
-
----
 
 ## 8. Annexes
 
@@ -208,8 +187,6 @@ Nous avons comparé les commentaires des quatre classes avec le code :
 | `DIST_VERIF`, `SEUIL_OBSTACLE` | Agent | 15 cm, 0,30 m | TI-03 |
 | `SEUIL_MUR` | Agent | 0,20 m | TI-04 |
 
----
-
 ## 9. Glossaire
 
 - **Cap** : direction du robot en degrés (0 = vers l'en-but adverse).
@@ -221,15 +198,11 @@ Nous avons comparé les commentaires des quatre classes avec le code :
 - **Recalage** : correction de la position grâce à la distance aux murs.
 - **Scan** : rotation lente avec une mesure de l'ultrason par degré.
 
----
-
 ## 10. Références
 
 - Règlement de la compétition et consignes du projet de robotique, L3 MIASHS.
 - Modèle de plan de test fourni par l'enseignant.
 - Documentation de leJOS EV3.
-
----
 
 ## 11. Index
 
