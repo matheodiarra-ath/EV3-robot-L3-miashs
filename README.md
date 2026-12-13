@@ -31,7 +31,9 @@ Attention,  les classes:
 - Premier palet : …
 - Recherche, prise et dépôt des palets suivants : …
 - Limites observées en essai :
+  
 Limite technique: le robot est fragile, l'essieu des roues et instable et supporte mal le poid du robot créant des deviations importantes dans le pilotage ainsio que de le calibrage.
+
 En conséquences:
 - le robot doit evoluer sur le terrain à une vitesse limité en comaraison avec la concurrence.
 - Il ne supporte aucune collision que ce soit avec un adversaire ou un mur.
