@@ -4,7 +4,7 @@ Le robot doit saisir des palets et les déposer dans l’en-but adverse pendant 
 
 ## Lancer le robot
 
-1. Dans Eclipse, configurez le projet Java avec [leJOS EV3](https://sourceforge.net/p/lejos/wiki/Developing%20with%20leJOS/). Importez les quatre fichiers de [src/fina/](src/fina/) en gardant le package fina.
+1. Dans Eclipse, configurez le projet en Java 7 avec [leJOS EV3](https://sourceforge.net/p/lejos/wiki/Developing%20with%20leJOS/). Importez les quatre fichiers de [src/fina/](src/fina/) en gardant le package fina.
 2. Branchez la roue gauche sur **B**, la roue droite sur **C**, la pince sur **D**, le capteur tactile sur **S2** et le capteur à ultrasons sur **S4**.
 3. Transférez le programme sur la brique EV3 et lancez **fina.CouleurOptiV25**.
 4. En essai, placez le robot sur la ligne de droite, face à l’en-but adverse, pince fermée. Appuyez sur **Entrée** pour démarrer. Maintenez **Échap** pour demander l’arrêt.
@@ -22,6 +22,12 @@ L’essieu des roues est instable et peut faire dévier le robot. L’équipe a 
 
 ## Livrables
 
-- [Cahier des charges](livrable/Cahier%20des%20charges%20Nathan%20JR%20-%20revise.odt)
-- [Plan de développement](livrable/Plan_de_developpement_Robot_EV3.pdf)
-- [Plan de tests](livrable/Plan_de_tests_Robot_EV3.pdf)
+Échéances indiquées dans la section [Documents à rendre](https://pellierd.github.io/homepage/teaching/ai/project/#documents-a-rendre) du sujet.
+
+- **Semaine 3** : [Cahier des charges](livrable/Cahier%20des%20charges%20Nathan%20JR%20-%20revise.odt)
+- **Semaine 5** : [Plan de développement initial](livrable/Plan_de_developpement_Robot_EV3.pdf)
+- **Semaine 11** : [Plan de tests de la V25](Plan%20de%20test) ([plan initial](livrable/Plan_de_tests_Robot_EV3.pdf))
+- **Semaine 12** : [Code source de la V25](src/fina/) et [documentation interne (section 4 du rapport)](livrable/Rapport-court-EV3.pdf#page=2)
+- **Semaine 12** : [Rapport final](livrable/Rapport-court-EV3.pdf)
+
+Le tableau [Planning des projets](https://pellierd.github.io/homepage/teaching/ai/project/#planning-des-projets) place le plan de tests en semaine 10 et le code avec sa documentation en semaine 11. Les semaines ci-dessus suivent la liste détaillée des livrables.
