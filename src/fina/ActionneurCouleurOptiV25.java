@@ -7,8 +7,8 @@ import lejos.hardware.motor.EV3MediumRegulatedMotor;
 public final class ActionneurCouleurOptiV25 {  // classe qui regrouppe l essentiel des actions
 	
 	
-    static final double DIAM = 5.49;         // cm, 2 test: 1 m (30/11 + 02/12)
-    static final double ECART = 12.17;       // cm, test 4 tours (02/12) : 12.0 x 1440 / 1420
+    static final double DIAM = 5.49;         // cm, 2 test: 1 m (30 novembre 2026 + 2 décembre 2026)
+    static final double ECART = 12.17;       // cm, test 4 tours (2 décembre 2026) : 12.0 x 1440 / 1420
     static final int PINCE = 900, SENS = 1;
     static final int VITESSE = 400, VITESSE_APPROCHE = 200, VITESSE_LENTE = 120, VITESSE_TOUR = 150;
     static final int VITESSE_TRAJET = 550, VITESSE_TOUR_TRAJET = 240; // degres de roue/s
