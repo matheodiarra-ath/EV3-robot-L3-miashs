@@ -165,9 +165,15 @@ Avec un palet seul à 50 cm, on lance des scans à 80 °/s en changeant la corre
 
 ## 7. Vérification de la documentation
 
-Nous avons comparé les commentaires des quatre classes avec le code :
+Nous avons comparé les procédures décrites dans les commentaires avec leur implémentation dans la V25.
 
-- le commentaire en tête de `CouleurOptiV25.java` décrit bien le déroulement codé dans `AgentCouleurOptiV25` ;
+- `CouleurOptiV25` : comme indiqué dans le commentaire de lancement, `main()` attend un appui sur Entrée avant d’appeler `agent.jouer()`.
+- `AgentCouleurOptiV25` : `premierPalet()` exécute la diagonale annoncée : le robot tourne de 30°, avance de 50 cm, puis revient au cap 0. Le sens du virage dépend de la ligne de départ.
+- `PerceptionCouleurOptiV25` : `lisser()` applique une médiane sur sept mesures au maximum, avec une fenêtre plus courte aux extrémités du scan, comme indiqué dans le commentaire.
+- `ActionneurCouleurOptiV25` : `avancer()` utilise les rotations relevées sur les deux roues pour estimer la distance parcourue, puis `bouger()` met à jour la position du robot.
+
+Nous avons également contrôlé les constantes et les unités :
+
 - les valeurs mesurées sont bien celles du code : `DIAM` = 5,49, `ECART` = 12,17, `PINCE` = 900, `RETARD_ULTRASON_MS` = 355, `OFFSET_US` = 8, `VITESSE_SCAN` = 80 ;
 - les unités sont indiquées en commentaire. Attention : l'ultrason travaille en mètres (seuils de 0,20 et 0,30) et les déplacements en centimètres.
 
